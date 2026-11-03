@@ -1,0 +1,32 @@
+# AAYU Native Hiraishin Security Module
+# Yellow-Flash OS Native Integration by Ayush Ghrit Kaushik
+
+intent: flash {
+    action hud {
+        system.exec("/bin/flash-hud")
+    }
+
+    action shield {
+        system.exec("/bin/flash-shield")
+    }
+
+    action spoof {
+        system.exec("/bin/flash-spoof")
+    }
+
+    action scan(target) {
+        system.exec("/bin/flash-scan " + target)
+    }
+
+    action disasm(binary_path) {
+        system.exec("/bin/flash-disasm " + binary_path)
+    }
+
+    action benchmark {
+        system.exec("/bin/flash-benchmark")
+    }
+
+    action wipe {
+        system.exec("/bin/flash-wipe")
+    }
+}

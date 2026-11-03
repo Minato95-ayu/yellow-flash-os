@@ -1,0 +1,14 @@
+#!/bin/sh
+echo "\033[1;33m[*] Randomizing Machine Identity across all interfaces...\033[0m"
+NEW_HOST="hiraishin-$(head -c 3 /dev/urandom | od -An -tx1 | tr -d ' ')"
+hostname "$NEW_HOST"
+echo "$NEW_HOST" > /etc/hostname
+
+for iface in $(ls /sys/class/net 2>/dev/null | grep -v lo); do
+    ip link set dev $iface down 2>/dev/null
+    NEW_MAC="52:54:00:$(hexdump -n3 -e'/1 "%02X:"' /dev/urandom | sed 's/:$//')"
+    ip link set dev $iface address $NEW_MAC 2>/dev/null
+    ip link set dev $iface up 2>/dev/null
+    echo "    [+] Interface $iface -> Spoofed MAC: $NEW_MAC"
+done
+echo "[+] Identity Cloaked: Hostname is now $(hostname)"

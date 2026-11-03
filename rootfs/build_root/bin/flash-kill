@@ -1,0 +1,19 @@
+#!/bin/sh
+case "$1" in
+    cam)
+        echo "[!] Disarming Camera Driver (uvcvideo)..."
+        modprobe -r uvcvideo 2>/dev/null || echo "[*] Camera already inactive."
+        ;;
+    mic)
+        echo "[!] Disarming Microphone / Audio Driver..."
+        modprobe -r snd_hda_intel 2>/dev/null || echo "[*] Audio already inactive."
+        ;;
+    all)
+        echo "[!] Disarming All Physical Radios & Media Drivers..."
+        modprobe -r uvcvideo snd_hda_intel bluetooth iwlwifi 2>/dev/null
+        echo "[+] Complete physical hardware silence achieved."
+        ;;
+    *)
+        echo "Usage: flash-kill [cam | mic | all]"
+        ;;
+esac

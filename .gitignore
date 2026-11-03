@@ -1,0 +1,16 @@
+# QEMU emulator binaries
+qemu/
+**/qemu/
+
+# Disk images & large ISO outputs
+output/
+*.iso
+*.img
+*.vmdk
+*.qcow2
+*.tar.gz
+
+# Temporary build caches
+.tmp/
+tmp/
+*.log

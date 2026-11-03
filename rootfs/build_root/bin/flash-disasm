@@ -1,0 +1,11 @@
+#!/bin/sh
+TARGET="$1"
+if [ -z "$TARGET" ] || [ ! -f "$TARGET" ]; then
+    echo "Usage: flash-disasm <binary_file>"
+    exit 1
+fi
+echo "\033[1;34m[*] Yellow-Flash In-Memory ELF Inspector -> $TARGET\033[0m"
+echo "--- ELF HEADER ---"
+head -c 16 "$TARGET" | hexdump -C
+echo "--- STRINGS & SYMBOLS (First 20) ---"
+strings "$TARGET" | head -n 20

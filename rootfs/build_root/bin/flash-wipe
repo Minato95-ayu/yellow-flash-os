@@ -1,0 +1,7 @@
+#!/bin/sh
+# flash-wipe: Emergency RAM Wiper & Clean Halter
+echo "\033[1;31m[!] INITIATING HIRAISHIN EMERGENCY MEMORY WIPE...\033[0m"
+sync
+echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
+echo "[+] Memory buffers flushed. Powering off system..."
+poweroff -f

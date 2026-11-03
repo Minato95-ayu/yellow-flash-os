@@ -1,0 +1,24 @@
+@echo off
+setlocal enabledelayedexpansion
+title Yellow-Flash OS (GUI Screen Window)
+cd /d "%~dp0.."
+
+echo =======================================================
+echo   LAUNCHING YELLOW-FLASH OS (MINATO GUI WINDOW)
+echo   100%% Volatile RAM Execution - Zero Trace
+echo =======================================================
+
+set "ROOT_DIR=%CD%"
+set "QEMU_DIR=%ROOT_DIR%\qemu"
+
+if not exist "%QEMU_DIR%\qemu-system-x86_64w.exe" (
+    echo [!] Portable QEMU not found at %QEMU_DIR%
+    pause
+    exit /b 1
+)
+
+echo [*] Launching live interactive graphics window...
+cd /d "%QEMU_DIR%"
+start "" "%QEMU_DIR%\qemu-system-x86_64w.exe" -accel whpx -accel tcg -m 512M -kernel "..\output\vmlinuz" -initrd "..\output\initramfs.cpio.gz" -append "console=tty0 panic=-1" -name YellowFlashOS -vga std
+
+exit /b 0

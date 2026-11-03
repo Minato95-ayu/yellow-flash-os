@@ -1,0 +1,8 @@
+#!/bin/sh
+# flash-sandbox: Execute commands in isolated disposable memory cell
+if [ -z "$1" ]; then
+    echo "Usage: flash-sandbox <command>"
+    exit 1
+fi
+echo "[*] Spawning Hiraishin disposable sandbox for: $@"
+unshare --mount --pid --net --fork "$@"

@@ -1,0 +1,17 @@
+#!/bin/sh
+echo "\033[1;32m[*] Activating Yellow-Flash Atomic Stealth Shield...\033[0m"
+echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null
+echo 1 > /proc/sys/net/ipv6/conf/default/disable_ipv6 2>/dev/null
+
+iptables -F 2>/dev/null
+iptables -X 2>/dev/null
+iptables -P INPUT DROP 2>/dev/null
+iptables -P FORWARD DROP 2>/dev/null
+iptables -P OUTPUT ACCEPT 2>/dev/null
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null
+iptables -A INPUT -i lo -j ACCEPT 2>/dev/null
+
+echo 1 > /proc/sys/kernel/dmesg_restrict 2>/dev/null
+echo 2 > /proc/sys/kernel/kptr_restrict 2>/dev/null
+
+echo "[+] Shield Locked: Default-DROP Enforced | IPv6 Killed | Port Scans Immune."

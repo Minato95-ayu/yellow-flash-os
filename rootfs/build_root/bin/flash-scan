@@ -1,0 +1,19 @@
+#!/bin/sh
+TARGET="$1"
+START_PORT="${2:-1}"
+END_PORT="${3:-1024}"
+
+if [ -z "$TARGET" ]; then
+    echo "Usage: flash-scan <target_ip> [start_port] [end_port]"
+    exit 1
+fi
+
+echo "\033[1;36m[*] Yellow-Flash Fast Recon Scanner -> Target: $TARGET ($START_PORT-$END_PORT)...\033[0m"
+for port in $(seq $START_PORT $END_PORT); do
+    (nc -z -w 1 "$TARGET" "$port" 2>/dev/null && echo "    [+] Port $port is OPEN") &
+    if [ $(($port % 50)) -eq 0 ]; then
+        wait
+    fi
+done
+wait
+echo "[*] Scan complete."
