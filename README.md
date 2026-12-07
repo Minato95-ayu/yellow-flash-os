@@ -57,5 +57,5 @@ yellow-flash/
 
 ## 📜 License & Author
 
-- **Author:** Ayush Kaushik ([@Ghrit-igl](https://github.com/Ghrit-igl))
+- **Author:** Ayush Kaushik ([@Minato95-ayu](https://github.com/Minato95-ayu))
 - **Inspiration:** The Yellow Flash of the Leaf (Minato Namikaze) — Instantaneous Teleportation & Zero Trace.
